@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="description" content="让每一个小团队，都能拥有专业、可靠且优雅的协作空间。" />
+    <script>
+      // Apply the saved palette before the stylesheet and app load.
+      let preference
+      try {
+        preference = localStorage.getItem('orbit-theme')
+      } catch {}
+      const root = document.documentElement
+      if (preference === 'light' || preference === 'dark') root.dataset.preference = preference
+      root.dataset.theme =
+        root.dataset.preference ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <title>Orbit — Your team’s shared space.</title>
+    <link rel="icon" type="image/svg+xml" href="/orbit.svg" />
+  </head>
+  <body style="margin: 0">
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

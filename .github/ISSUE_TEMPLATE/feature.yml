@@ -1,0 +1,28 @@
+name: 功能建议 / Feature request
+description: 建议改进 / Suggest an improvement
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可用中文或英文。先看[产品定位](https://github.com/C1ves/Orbit/blob/main/PRODUCT.md)并搜索已有建议。
+        Use Chinese or English. See the [product principles](https://github.com/C1ves/Orbit/blob/main/PRODUCT.en.md) and check existing requests.
+  - type: textarea
+    id: context
+    attributes:
+      label: 使用场景 / What are you trying to do?
+      description: 请用虚构场景说明卡在哪一步。 / Use a fictional example to show where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果 / Desired outcome
+      description: 怎样判断问题已解决？ / How would you know the change worked?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现有做法与限制 / Current workaround
+      description: 可说明设备、角色或联网限制。 / Mention devices, roles or connectivity constraints.

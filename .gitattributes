@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.pdf binary
+
+# Migration digests include the original trailing newlines.
+apps/api/sql/003_workspace.sql whitespace=-blank-at-eof
+apps/api/sql/004_release.sql whitespace=-blank-at-eof

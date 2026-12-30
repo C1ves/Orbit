@@ -1,0 +1,94 @@
+/* Identity lives in the silhouette. Hover affects a single meaningful part. */
+svg.product-icon {
+  --wash: 0%;
+  --shade-ink: 0%;
+  flex: none;
+  stroke-width: 1.8;
+  vertical-align: -0.2em;
+  pointer-events: none;
+}
+svg.product-icon > .glyph-paper {
+  fill: color-mix(in srgb, currentColor var(--wash), transparent);
+}
+svg.product-icon > .glyph-tone {
+  fill: color-mix(in srgb, currentColor var(--shade-ink), transparent);
+}
+svg.product-icon > .glyph-solid {
+  fill: currentColor;
+  stroke: none;
+}
+:is(.chosen, [aria-current], [aria-pressed='true']) svg.product-icon {
+  --wash: 9%;
+  --shade-ink: 22%;
+  stroke-width: 1.9;
+}
+.record-mark svg.product-icon,
+.home .destinations svg.product-icon {
+  --wash: 6%;
+  --shade-ink: 15%;
+}
+[aria-expanded='false'] .glyph-side .glyph-detail {
+  transform: scaleX(0.5);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .product-icon > path {
+    transform-box: fill-box;
+    transform-origin: var(--glyph-pivot, center);
+    transition:
+      transform var(--settle) var(--spring),
+      fill var(--normal) var(--ease),
+      color var(--fast);
+  }
+  .glyph-side .glyph-detail {
+    --glyph-pivot: left center;
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > .glyph-files
+    .glyph-detail {
+    transform-origin: 50% 100%;
+    transform: skewX(-6deg) scaleY(0.87);
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > :is(.glyph-board, .glyph-doc, .glyph-inbox)
+    .glyph-detail {
+    transform: translateY(1.65px);
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > :is(.glyph-canvas, .glyph-projects, .glyph-discussion)
+    .glyph-detail {
+    transform: translate(1px, -1px);
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > .glyph-spark
+    .glyph-detail {
+    transform: rotate(40deg) scale(1.08);
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > :is(.glyph-history, .glyph-bin)
+    .glyph-detail {
+    transform: rotate(-9deg);
+  }
+  :root:not([data-motion='reduce'])
+    button:enabled:is(:hover, :focus-visible)
+    > .glyph-archive
+    .glyph-detail {
+    transform: translateY(-1.2px);
+  }
+  :root:not([data-motion='reduce']) button:enabled:active > .glyph-agent .glyph-detail {
+    transform: scaleY(0.3);
+    transition-duration: var(--press);
+  }
+}
+@media (forced-colors: active) {
+  svg.product-icon > .glyph-tone,
+  svg.product-icon > .glyph-paper {
+    fill: none;
+  }
+}

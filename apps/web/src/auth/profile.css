@@ -1,0 +1,539 @@
+.profile-page {
+  --inset: var(--s8);
+  --portrait-size: 76px;
+  --portrait-gap: var(--s5);
+  --height: min(88dvh, 820px);
+  width: 592px;
+  margin-block-start: var(--filter-top, auto);
+  background: radial-gradient(
+    40rem 18rem at -2rem -3rem,
+    color-mix(in srgb, var(--profile-tone) 8%, var(--surface)),
+    var(--surface) 85%
+  );
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.profile-page::backdrop {
+  background: rgb(16 24 42 / 34%);
+  backdrop-filter: blur(3px);
+}
+.profile-page > :deep(.modal) {
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--height), 100dvh - var(--filter-top, 0px) - var(--s3));
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.profile-page > :deep(.modal > header) {
+  flex: none;
+  padding: var(--s3) var(--s4) var(--s2) var(--inset);
+  margin: 0;
+}
+.profile-page > :deep(.modal > header h2) {
+  font-size: var(--body);
+  font-weight: var(--medium);
+  color: var(--sub);
+}
+.profile-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--s3);
+  scrollbar-width: thin;
+}
+.loading,
+.no-results {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s4);
+  min-height: 144px;
+  padding: var(--inset);
+  color: var(--sub);
+  font-size: var(--body);
+}
+.summary,
+.fields {
+  padding: var(--s3) var(--inset) var(--s6);
+}
+.hero,
+.portrait {
+  display: flex;
+  align-items: center;
+  gap: var(--portrait-gap);
+}
+.person-mark {
+  background-color: color-mix(in srgb, var(--profile-tone) 12%, var(--surface));
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px color-mix(in srgb, var(--profile-tone) 20%, var(--line)),
+    0 3px 10px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.identity {
+  flex: 1;
+  min-width: 0;
+}
+h3 {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 640;
+  text-wrap: balance;
+}
+.wide h3 {
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+.handle {
+  color: var(--sub);
+  font-size: var(--body);
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
+.handle span {
+  user-select: all;
+  min-width: 0;
+}
+.handle .icon {
+  width: 28px;
+  min-height: 28px;
+}
+.handle .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.edit,
+.photo-actions button {
+  padding-inline: var(--s3);
+  border-radius: 8px;
+}
+.edit svg,
+.photo-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.outline {
+  border-color: var(--control);
+  box-shadow: var(--lift);
+}
+.bio {
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  line-height: 1.7;
+  margin: var(--s2) 0 0 calc(var(--portrait-size) + var(--portrait-gap));
+  font-size: var(--body);
+  color: var(--muted-ink);
+}
+
+.shared {
+  padding: 0 var(--inset) var(--inset);
+}
+.project-head,
+.shared h4,
+.profile-search {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.project-head {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s5);
+  margin-bottom: var(--s3);
+}
+.shared h4 {
+  margin: 0;
+  font-size: var(--reading);
+  font-weight: var(--strong);
+}
+.shared h4 span {
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--caption);
+  font-weight: var(--regular);
+}
+.profile-search {
+  min-width: 0;
+  width: min(50%, 14rem);
+  padding-inline-start: var(--s3);
+  background: var(--sidebar);
+  border: 1px solid transparent;
+  border-radius: var(--r2);
+  color: var(--sub);
+}
+.profile-search input {
+  padding: 0;
+  border: 0;
+  font-size: var(--body);
+  background: transparent;
+  min-height: var(--tool-size);
+}
+.profile-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.profile-search svg {
+  width: 16px;
+  height: 16px;
+}
+.project-cards {
+  --project-mark-size: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.project-cards li {
+  /* Pair short names, but let a longer name claim a full row before
+     ProjectName needs to elide its middle. Keep the tab and visual orders identical. */
+  flex: 1 0 max-content;
+  min-width: min(100%, max(15rem, (100% - var(--s3)) / 2));
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sidebar) 85%, var(--surface));
+}
+.project-cards li:has(.current) {
+  border-color: color-mix(in srgb, var(--accent) 12%, var(--line));
+  background: color-mix(in srgb, var(--soft) 62%, var(--surface));
+}
+.project-cards :deep(.project-line) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.project-cards :deep(.open-project) {
+  grid-area: 1 / 1;
+  padding: var(--s3) 14px;
+  border-radius: 11px;
+  justify-content: start;
+  background: transparent;
+}
+.project-cards :deep(.name-toggle) {
+  grid-area: 1 / 1;
+  z-index: 1;
+  margin-inline-end: var(--s2);
+  justify-self: end;
+}
+.project-cards :deep(.has-toggle .enter) {
+  visibility: hidden;
+}
+.project-cards :deep(.project-name) {
+  font-weight: 560;
+  font-size: var(--reading);
+}
+.project-cards :deep(.project-meta) {
+  column-gap: var(--s3);
+  font-size: var(--caption);
+}
+.project-cards .enter {
+  /* Reserve the same space for the disclosure's keyboard focus ring. */
+  width: 22px;
+  height: 16px;
+  color: var(--sub);
+}
+.current {
+  color: var(--accent);
+}
+.archived,
+.present {
+  display: inline-flex;
+  gap: var(--s1);
+  align-items: center;
+}
+.archived svg {
+  width: 15px;
+  height: 15px;
+}
+.present {
+  color: var(--green);
+}
+.present::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.portrait .handle {
+  color: var(--ink);
+  font-weight: var(--medium);
+  margin: 0;
+}
+.photo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-block: var(--s2);
+}
+.photo-actions button + button {
+  color: var(--muted-ink);
+}
+.portrait small {
+  display: block;
+  font-size: var(--tiny);
+  margin: 0;
+}
+.field-block {
+  margin-top: var(--s6);
+}
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s2);
+  font-size: var(--caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.field-head label {
+  font-size: var(--body);
+  margin: 0;
+  color: var(--ink);
+}
+.field-head span,
+.field-block .error {
+  font-size: var(--caption);
+  margin: 0;
+}
+.field-block p.error {
+  margin-top: var(--s1);
+}
+.field-block textarea {
+  min-height: 96px;
+}
+.field-block input,
+.field-block textarea {
+  background: var(--sidebar);
+  border-color: transparent;
+}
+.field-block :is(input, textarea):focus,
+.profile-search:focus-within {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--line));
+  box-shadow: 0 0 0 3px var(--soft);
+}
+.field-block :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.profile-page form footer {
+  flex-wrap: wrap;
+  padding: var(--s4) var(--inset);
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+footer button {
+  min-width: 80px;
+}
+footer .error {
+  margin: 0 auto 0 0;
+  align-self: center;
+}
+
+@media (hover: hover) {
+  .outline:enabled:hover {
+    border-color: var(--focus-ink);
+    background: var(--surface);
+  }
+  .photo-actions button + button:enabled:hover {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 8%, transparent);
+  }
+  .project-cards li:hover {
+    border-color: var(--control);
+    box-shadow: var(--card-hover);
+  }
+  .project-cards :deep(.open-project:enabled:hover) {
+    background: transparent;
+  }
+  .project-cards :deep(.open-project:hover .enter) {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity,
+  .bio,
+  .shared {
+    animation: fade var(--normal) var(--ease);
+  }
+  .field-block {
+    animation: profile-field var(--normal) var(--ease) backwards;
+  }
+  .field-block + .field-block {
+    animation-delay: 35ms;
+  }
+  .handle .success {
+    animation: profile-copied var(--normal) var(--spring);
+  }
+  @keyframes profile-copied {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+  @keyframes profile-field {
+    from {
+      opacity: 0.3;
+      translate: 0 6px;
+    }
+  }
+  .project-cards li {
+    transition:
+      border-color var(--fast),
+      background-color var(--fast),
+      box-shadow var(--normal) var(--ease);
+  }
+  .project-cards .enter {
+    transition:
+      translate var(--normal) var(--ease),
+      color var(--fast);
+  }
+  .project-cards :deep(.project-mark > g),
+  .edit svg {
+    transition: rotate var(--settle) var(--spring);
+  }
+  :where(:root:not([data-motion='reduce']))
+    .project-cards
+    :deep(.open-project:is(:hover, :focus-visible) .enter) {
+    translate: 2px 0;
+  }
+  :where(:root:not([data-motion='reduce']))
+    .project-cards
+    :deep(.open-project:is(:hover, :focus-visible) .project-mark > g),
+  :where(:root:not([data-motion='reduce'])) .edit:is(:hover, :focus-visible) svg {
+    rotate: -6deg;
+  }
+}
+@media (max-width: 759px) {
+  .profile-page {
+    --inset: var(--s6);
+    --portrait-size: 68px;
+    --portrait-gap: var(--s4);
+    --height: calc(100dvh - var(--s6) - 2px);
+  }
+  .profile-page > :deep(.modal > header) {
+    padding-block: var(--s2);
+    padding-inline-end: var(--s2);
+  }
+  .handle .icon {
+    width: 36px;
+    min-height: 36px;
+  }
+  .profile-search input {
+    min-height: var(--touch);
+    font-size: max(16px, var(--body));
+  }
+  .project-cards :deep(.name-toggle) {
+    width: var(--touch);
+    min-height: var(--touch);
+    margin-inline-end: var(--s1);
+  }
+  .project-cards .enter {
+    width: var(--s8);
+  }
+}
+@media (max-width: 510px) {
+  .profile-page {
+    --inset: var(--s4);
+    --portrait-size: 60px;
+  }
+  .bio {
+    margin: var(--s4) 0 0;
+  }
+  .identity h3 {
+    font-size: 1.25rem;
+  }
+  .hero.wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .wide .identity {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .wide .edit {
+    grid-area: 1 / 2;
+  }
+  .hero:not(.wide) .edit span {
+    display: none;
+  }
+  .hero:not(.wide) .edit {
+    min-width: var(--touch);
+    padding: 0;
+  }
+  .project-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+  .profile-search {
+    width: 100%;
+  }
+  .project-cards :deep(.open-project) {
+    padding: var(--s3);
+  }
+  .project-cards :deep(.show-name .open-project) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .project-cards :deep(.show-name .project-title) {
+    display: contents;
+  }
+  .project-cards :deep(.show-name .project-meta) {
+    grid-area: 1 / 2;
+  }
+  .project-cards :deep(.show-name .project-name) {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: var(--body);
+    line-height: 1.55;
+  }
+  .project-cards :deep(.show-name .name-toggle) {
+    align-self: start;
+    margin-top: var(--s2);
+  }
+  .photo-actions button {
+    padding-inline: var(--s2);
+  }
+  .field-block :is(input, textarea) {
+    font-size: max(16px, var(--reading));
+  }
+}
+@media (max-width: 380px) {
+  .portrait {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s2) var(--s3);
+  }
+  .portrait .identity {
+    display: contents;
+  }
+  .portrait .person-mark {
+    grid-row: 1 / 3;
+  }
+  .portrait small {
+    grid-column: 1 / -1;
+    margin-top: var(--s1);
+  }
+  .photo-actions {
+    margin-block: 0;
+  }
+  .photo-actions button:has(+ button) svg {
+    display: none;
+  }
+}
+@media (max-height: 495px) {
+  .profile-page {
+    --height: calc(100dvh - var(--s6) - 2px);
+  }
+  .profile-page form footer,
+  .profile-page > :deep(.modal > header) {
+    padding-block: var(--s1);
+  }
+}

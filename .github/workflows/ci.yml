@@ -1,0 +1,202 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: '选择检查范围 / Checks to run'
+        type: choice
+        default: all
+        options: [all, repository, api, smoke, web, files, windows, linux, deploy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.checks }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  plan:
+    name: Select checks and verify repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      api: ${{ steps.select.outputs.api }}
+      deploy: ${{ steps.select.outputs.deploy }}
+      web: ${{ steps.select.outputs.web }}
+      suites: ${{ steps.select.outputs.suites }}
+      scenarios: ${{ steps.select.outputs.scenarios }}
+      windows: ${{ steps.select.outputs.windows }}
+      linux: ${{ steps.select.outputs.linux }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Select affected components
+        id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          CHECKS: ${{ inputs.checks }}
+        run: node scripts/ci.mjs
+      - name: Check metadata, guides, translations, migrations, tracked files and CI selection
+        run: node --test tests/ci.test.mjs tests/language.test.mjs tests/release.test.mjs
+
+  api:
+    needs: plan
+    if: needs.plan.outputs.api == 'true'
+    name: Build, API and migrations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chinese fonts for the PDF fixtures
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-wqy-zenhei
+      - run: docker pull postgres:18
+      - run: npm test
+      - run: npm run build:cloud
+      - run: node scripts/verify-release.mjs source
+      - name: Test deployment, replacement, backup and recovery
+        if: needs.plan.outputs.deploy == 'true'
+        run: node --test tests/cloud-release.mjs
+
+  web:
+    needs: plan
+    if: needs.plan.outputs.web == 'true'
+    name: Browser workflows (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.plan.outputs.suites || '[]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install Chinese fonts for the full browser suites
+        if: matrix.suite != 'smoke'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-wqy-zenhei
+      - run: google-chrome --version
+      # Creating and deleting Docker interfaces can interrupt Chrome's in-flight
+      # requests on Linux. Keep only the network stable across serial tests.
+      - name: Reserve a loopback port for this browser suite
+        run: |
+          id=$(docker run -d --rm --init -p 127.0.0.1::5432 --entrypoint sleep postgres:18 3600)
+          echo "ORBIT_TEST_DB_NETWORK=$id" >> "$GITHUB_ENV"
+      - name: Run the affected browser checks
+        if: matrix.suite == 'smoke'
+        env:
+          ORBIT_CI_SCENARIOS: ${{ needs.plan.outputs.scenarios }}
+        run: |
+          npm run build
+          npm run test:smoke
+      - name: Full end-to-end regression
+        if: matrix.suite == 'e2e'
+        run: npm run test:e2e
+      - name: Files and visual regressions
+        if: matrix.suite == 'files-and-visual'
+        run: |
+          npm run test:files
+          npm run test:visual
+      - name: Release the browser suite's network
+        if: always() && env.ORBIT_TEST_DB_NETWORK != ''
+        run: docker stop -t 2 "$ORBIT_TEST_DB_NETWORK"
+
+  windows:
+    needs: plan
+    if: needs.plan.outputs.windows == 'true'
+    name: Portable Windows app and CLI packages
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: npm ci
+      - run: npm run build:windows
+      - run: pwsh -NoProfile -File clients/cli/build.ps1 -Runtime win-x64
+      - run: node scripts/verify-release.mjs win
+      - run: ./scripts/check-windows.ps1
+
+  linux:
+    needs: plan
+    if: needs.plan.outputs.linux == 'true'
+    name: Linux CLI startup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: pwsh -NoProfile -File clients/cli/build.ps1 -Runtime linux-x64
+      - run: node scripts/verify-release.mjs linux
+      - run: |
+          version="$(node -p "require('./package.json').version")"
+          tar -xzf "dist/Orbit-$version-cli-linux-x64.tar.gz" -C "$RUNNER_TEMP" bin/orbit
+          test "$("$RUNNER_TEMP/bin/orbit" --version)" = "orbit $version"
+
+  checks:
+    name: ${{ github.event_name == 'workflow_dispatch' && format('Manual checks ({0})', inputs.checks) || 'PR checks' }}
+    if: always()
+    needs: [plan, api, web, windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every selected job and allow only intentional skips
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            .plan.outputs as $plan |
+            .plan.result == "success" and
+            (del(.plan) | to_entries | all(.[];
+              ($plan[.key] == "true" and .value.result == "success") or
+              ($plan[.key] == "false" and .value.result == "skipped")
+            ))
+          ' <<< "$RESULTS"

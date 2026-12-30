@@ -1,0 +1,160 @@
+:root {
+  --font: 'Inter Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  font-family: var(--font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background: var(--surface);
+  --surface: #fff;
+  --material: var(--surface);
+  --sidebar: #f5f6fa;
+  --frame: #eff1f5;
+  --rim: inset 0 1px 0 #ffffffc2;
+  --hairline: 0 0 0 1px #1d28400c;
+  --field-inset: inset 0 1px 2px #1423440d, 0 1px 0 #ffffff80;
+  --fade-edge: #15234318;
+  --surface-cap: linear-gradient(to bottom, #ffffff, #fcfcfd);
+  --page-radius: 16px;
+  /* Keep the contact edge crisp. The cooler, longer falloff belongs to the page. */
+  --page-shadow:
+    var(--rim), var(--hairline), 0 1px 2px #1424440b, 0 4px 9px -4px #1a294221,
+    0 14px 28px -14px #1a29422b;
+  --card-shadow: var(--rim), 0 1px 2px #1c27390a, 0 4px 10px -5px #14234320;
+  --card-hover: var(--rim), 0 2px 4px #18223a10, 0 8px 16px -7px #16274126;
+  --editor-shadow:
+    var(--rim), 0 1px 2px #1823390d, 0 4px 8px -4px #1a29421c, 0 12px 24px -14px #19294626;
+  --search-fill: #e5e8ef;
+  --gutter: 28px;
+  --control: #dfe1e7;
+  --focus-ink: #777b86;
+  --menu-inset: var(--s2);
+  --menu-item: 40px;
+  --menu-edge: 12px;
+  --active: #e9ecf6;
+  --action: #252735;
+  --action-over: #393c50;
+  --on-action: white;
+  --highlight: #ffffffed;
+  --selected: #e6eafa;
+  --tiny: 0.75rem;
+  --caption: 0.8125rem;
+  --body: 0.875rem;
+  --reading: 0.9375rem;
+  --title: 1.125rem;
+  --page-title: 1.3125rem;
+  --regular: 400;
+  --medium: 500;
+  --strong: 600;
+  --row-height: 34px;
+  --tool-size: 34px;
+  --touch: 44px;
+  --sidebar-width: 216px;
+  --shadow-popover:
+    var(--rim), 0 2px 5px #1e294014, 0 10px 24px -6px #19274224, 0 24px 44px -20px #1a284329;
+  --shadow-dialog:
+    var(--rim), 0 3px 8px #151b2914, 0 14px 32px -8px #18243e24, 0 36px 80px -20px #131d3636;
+  --s0: 2px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --r1: 6px;
+  --r2: 9px;
+  --r3: 14px;
+  --pill: 999px;
+  --press: 75ms;
+  --fast: 125ms;
+  --normal: 190ms;
+  --settle: 260ms;
+  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
+  --spring: cubic-bezier(0.22, 0.98, 0.28, 1.22);
+  --blur: none;
+  --canvas: #f5f6f8;
+  --board: #f4f5f8;
+  --lift: var(--rim), 0 1px 2px #1523370d, 0 3px 6px -3px #141e3614;
+  --choice: var(--surface);
+  --choice-track: color-mix(in srgb, var(--ink) 5.5%, transparent);
+  --choice-shadow: var(--rim), 0 1px 2px #111b3221, 0 3px 6px -4px #111b322b;
+  --nav-current: var(--surface);
+  --muted-ink: #4e525d;
+  --primary: #514fd6;
+  --chart-0: #605cda;
+  --chart-1: #239887;
+  --chart-2: #d38a3d;
+  --chart-3: #dfe2eb;
+  --chart-rest: var(--chart-3);
+  --primary-over: #354dbd;
+  --line: #e7e8ee;
+  --ink: #1e2029;
+  --sub: #666b7a;
+  --accent: #4b49c8;
+  --soft: #f0efff;
+  --hover: #10152a0b;
+  --red: #c33548;
+  --green: #0a805c;
+  --shade: 0 4px 16px #11182610, 0 1px 3px #11182609;
+  --bar: 64px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --surface: #222429;
+  --material: #2c2e35;
+  --sidebar: #1c1d22;
+  --frame: #141519;
+  --rim: inset 0 1px 0 #ffffff0e;
+  --hairline: 0 0 0 1px #ffffff0a;
+  --field-inset: inset 0 1px 3px #0002, 0 1px 0 #ffffff0a;
+  --fade-edge: #0005;
+  --surface-cap: linear-gradient(to bottom, #26282e, var(--surface));
+  --page-shadow:
+    var(--rim), var(--hairline), 0 1px 3px #0003, 0 6px 12px -5px #0005, 0 16px 28px -14px #0006;
+  --card-shadow: var(--rim), 0 1px 3px #0003, 0 5px 10px -6px #0007;
+  --card-hover: var(--rim), 0 2px 4px #0004, 0 10px 18px -8px #0009;
+  --editor-shadow: var(--rim), 0 2px 4px #0003, 0 8px 18px -8px #0008;
+  --search-fill: #23252d;
+  --control: #404249;
+  --focus-ink: #a3a6af;
+  --active: #303341;
+  --action: #e9ebf4;
+  --action-over: #fff;
+  --on-action: #191a21;
+  --highlight: #ffffff14;
+  --selected: #323a53;
+  --shade: 0 4px 18px #0003;
+  --shadow-popover: var(--rim), 0 2px 6px #0004, 0 16px 36px -8px #0008;
+  --shadow-dialog: var(--rim), 0 3px 8px #0004, 0 24px 64px -8px #0009;
+  --canvas: #191b1e;
+  --board: #1d1e23;
+  --lift: var(--rim), 0 1px 2px #0004, 0 4px 8px -4px #0003;
+  --choice: #393d48;
+  --choice-track: #10121666;
+  --choice-shadow: var(--rim), 0 1px 3px #0005, 0 3px 6px -4px #0006;
+  --nav-current: var(--surface);
+  --muted-ink: #ced1d9;
+  --primary: #4d5fcc;
+  --chart-0: #9c9aff;
+  --chart-1: #50bfaa;
+  --chart-2: #e9ab64;
+  --chart-3: #414651;
+  --primary-over: #596cdb;
+  --line: #36383e;
+  --ink: #f5f5f7;
+  --sub: #aeaeb5;
+  --accent: #a8b8ff;
+  --soft: #283352;
+  --hover: #ffffff10;
+  --red: #ff95a2;
+  --green: #65dcba;
+  color-scheme: dark;
+}
+@media (max-width: 759px), (pointer: coarse) {
+  :root {
+    --menu-item: var(--touch);
+  }
+}

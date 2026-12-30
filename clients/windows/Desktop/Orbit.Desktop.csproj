@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Orbit.Desktop</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <Target Name="PrepareOrbitManifest" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ApplicationManifest>$(IntermediateOutputPath)Orbit.Desktop.manifest</ApplicationManifest>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Copy SourceFiles="app.manifest" DestinationFiles="$(ApplicationManifest)" />
+    <XmlPoke XmlInputPath="$(ApplicationManifest)" Query="/*[local-name()='assembly']/*[local-name()='assemblyIdentity']/@version" Value="$(Version).0" />
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" GeneratePathProperty="true" />
+    <Resource Include="$(OrbitLogo)" Link="logo.png" Condition="Exists('$(OrbitLogo)')" />
+    <None Include="$(PkgMicrosoft_Web_WebView2)/LICENSE.txt" Link="licenses/WebView2/LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(PkgMicrosoft_Web_WebView2)/NOTICE.txt" Link="licenses/WebView2/NOTICE.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

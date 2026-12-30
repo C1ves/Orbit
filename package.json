@@ -1,0 +1,53 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Orbit — Your team’s shared space.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose -f compose.dev.yaml up -d --wait",
+    "migrate": "node --env-file-if-exists=.env apps/api/src/migrate.ts",
+    "dev": "concurrently -k -n api,web \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --env-file-if-exists=.env --watch apps/api/src/index.ts",
+    "dev:web": "npm run dev -w @orbit/web",
+    "typecheck": "tsc -p apps/api && vue-tsc -p apps/web",
+    "build": "npm run typecheck && npm run build -w @orbit/web && node deploy/notices.mjs web apps/web/dist/THIRD-PARTY-NOTICES.txt",
+    "build:cloud": "node deploy/bundle.mjs",
+    "build:prebuilt": "node --use-env-proxy deploy/prebuilt.mjs",
+    "build:windows": "powershell.exe -NoLogo -NoProfile -NonInteractive -File clients/windows/build.ps1",
+    "build:cli": "powershell.exe -NoLogo -NoProfile -NonInteractive -File clients/cli/build.ps1",
+    "start": "node --env-file-if-exists=.env apps/api/src/index.ts",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:smoke": "node scripts/browser-checks.mjs",
+    "test:language": "node tests/language-browser.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:transport": "node --test tests/pi-transport.test.mjs",
+    "test:cloud": "npm run build:cloud && node --test tests/cloud-release.mjs",
+    "test:windows": "node tests/windows-suite.mjs",
+    "test:cli": "npm run build -w @orbit/web && node tests/cli-release.mjs",
+    "test:device": "node tests/device-browser.mjs && node tests/downloads-browser.mjs",
+    "test:messages": "node tests/messages-browser.mjs && node tests/discussion-browser.mjs && node tests/discussion-tasks-browser.mjs && node tests/home-live.mjs && node tests/friends-browser.mjs && node tests/direct-history-browser.mjs && node tests/personal-space-browser.mjs",
+    "test:visual": "node tests/visual.mjs && node tests/menus.mjs && node tests/focus.mjs && node tests/interaction.mjs",
+    "test:files": "npm run build && node tests/files-browser.mjs && node tests/files-canvas.mjs && node tests/file-motion.mjs",
+    "test:projects": "node tests/security-browser.mjs && node tests/profile-browser.mjs && node tests/profile-design.mjs && node tests/profile-live.mjs && node tests/dashboard.mjs && node tests/project-browser.mjs && node tests/member-cards.mjs && node tests/project-names.mjs && node tests/project-trash-browser.mjs && node tests/pi-management.mjs && node tests/agent-access.mjs && node tests/agent-browser.mjs",
+    "test:e2e": "npm run build && npm run test:language && node tests/browser.mjs && node tests/http-browser.mjs && node tests/links-browser.mjs && node tests/document-folder.mjs && node tests/document-attachments.mjs && node tests/pi-devices.mjs && node tests/pi-recovery.mjs && node tests/pi-history.mjs && node tests/pi-canvas.mjs && node tests/pi-vision.mjs && node tests/canvas-eraser.mjs && node tests/surface-touch.mjs && npm run test:projects && npm run test:messages && npm run test:device",
+    "format": "prettier --write \"apps/**/*.{ts,vue,css,html,json}\" \"packages/**/*.{ts,json}\" \"tests/*.mjs\"",
+    "admin": "node --env-file-if-exists=.env apps/api/src/admin.ts",
+    "admin:password": "node --env-file-if-exists=.env apps/api/src/adminPassword.ts"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@types/node": "24.19.5",
+    "playwright": "1.66.1",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2"
+  }
+}

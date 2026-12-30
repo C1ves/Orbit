@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-320 -320 640 640" fill="none">
+  <style>
+    svg{color:#5956e3}
+    .core{fill:#242639}
+    .far{stroke-width:24}
+    .near{stroke-width:32}
+    .gap{stroke-width:58}
+    @media(prefers-color-scheme:dark){svg{color:#a1aaff}.core{fill:#f1f2ff}}
+    @media(max-width:20px){.far{stroke-width:36}.near{stroke-width:42}.gap{stroke-width:74}}
+  </style>
+  <mask id="cut" maskUnits="userSpaceOnUse" x="-160" y="-160" width="320" height="320">
+    <circle r="152" fill="white"/>
+    <path class="gap" d="M-320 0a320 88 0 0 0 640 0" stroke="black"/>
+  </mask>
+  <g transform="rotate(-30)">
+    <path class="far" d="M-320 0a320 88 0 0 1 640 0" stroke="currentColor"/>
+    <circle class="core" r="152" mask="url(#cut)"/>
+    <path class="near" d="M-320 0a320 88 0 0 0 640 0" stroke="currentColor"/>
+    <circle cx="222.29" cy="63.30" r="32" fill="currentColor"/>
+  </g>
+</svg>

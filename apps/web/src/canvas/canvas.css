@@ -1,0 +1,411 @@
+.canvas-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--canvas) 52%, var(--surface));
+}
+.surface,
+.canvas-overlays {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.canvas-overlays {
+  pointer-events: none;
+}
+.surface {
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sub) 33%, transparent) 0.75px,
+    transparent 1px
+  );
+}
+.surface:focus-visible {
+  outline-offset: -2px;
+}
+.surface:active {
+  cursor: grabbing;
+}
+.surface.drawing {
+  cursor: crosshair;
+}
+.surface.rubbing {
+  cursor: none;
+}
+.eraser-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 1.5px solid #343742;
+  box-shadow:
+    0 0 0 1px #fffe,
+    0 1px 4px #16182a38;
+  background: #ffffff42;
+  pointer-events: none;
+}
+.canvas-shell.eraser .note-link {
+  pointer-events: none;
+}
+.dom-layer,
+.image-plane {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.dom-layer > * {
+  position: absolute;
+  pointer-events: auto;
+}
+.note-input,
+.note-input:focus {
+  resize: none;
+  box-shadow: none;
+  color-scheme: light;
+  font:
+    16px/1.5 'Microsoft YaHei',
+    sans-serif;
+  padding: 11px 12px;
+  word-break: break-all;
+  color: #283451;
+  border: 0;
+  outline: none;
+  border-radius: 5px;
+}
+.note-input.plain-text {
+  padding-block: 9px;
+  font-size: 20px;
+  color: var(--ink);
+  color-scheme: normal;
+}
+.note-link {
+  min-height: 26px;
+  background: #ffffffdb;
+  box-shadow: 0 1px 3px #1231;
+  max-width: calc(100% - 16px);
+  padding: 2px 8px;
+}
+.cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.cursor svg {
+  width: 21px;
+  height: 23px;
+}
+.cursor span {
+  display: block;
+  color: white;
+  border-radius: 2px 8px 8px;
+  padding: 2px 8px;
+  transform: translate(12px, -8px);
+  font-size: var(--caption);
+}
+.canvas-shell .floating {
+  position: absolute;
+  background: var(--material);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--editor-shadow);
+  border-radius: var(--r3);
+  padding: var(--s1);
+  max-width: calc(100% - 16px);
+}
+.canvas-shell .palette {
+  touch-action: manipulation;
+  top: 50%;
+  left: var(--s4);
+  transform: translateY(-50%);
+  flex-direction: column;
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.canvas-shell .palette > button.icon {
+  position: relative;
+  isolation: isolate;
+}
+.canvas-shell .palette > button[aria-pressed='true'] {
+  background: transparent;
+  color: var(--accent);
+}
+.tool-marker {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--r2);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.canvas-shell .floating button:focus-visible {
+  outline-offset: -1px;
+}
+.canvas-shortcuts {
+  display: none;
+}
+@media (pointer: fine) {
+  @container (width > 740px) {
+    .canvas-shortcuts,
+    .canvas-shortcuts > span {
+      display: flex;
+      gap: var(--s1);
+      align-items: center;
+    }
+    .canvas-shortcuts {
+      position: absolute;
+      bottom: var(--s6);
+      left: 88px;
+      gap: var(--s4);
+      color: var(--muted-ink);
+      font-size: var(--caption);
+      pointer-events: none;
+      user-select: none;
+    }
+    .canvas-shortcuts kbd {
+      display: grid;
+      place-items: center;
+      min-width: 1.8em;
+      padding-block: 2px;
+      background: var(--surface);
+      border: 1px solid var(--control);
+      border-radius: var(--r1);
+      font: var(--medium) var(--tiny)/1.35 var(--font);
+    }
+    .canvas-shell:focus-within .canvas-shortcuts .pointer-tip,
+    .canvas-shell:not(:focus-within) .canvas-shortcuts > :not(.pointer-tip) {
+      display: none;
+    }
+  }
+}
+#app:has(.canvas-shell) > .toast:not(:has(button)) {
+  top: calc(136px + env(safe-area-inset-top));
+  bottom: auto;
+}
+@media (max-width: 759px) {
+  #app:has(.canvas-shell) > .toast:not(:has(button)) {
+    top: calc(68px + env(safe-area-inset-top));
+  }
+}
+.palette button.icon,
+.zoom button.icon,
+.context button.icon {
+  border-radius: var(--r2);
+}
+.palette button.icon {
+  width: 38px;
+  min-height: 38px;
+}
+.canvas-shell .palette .rule {
+  width: var(--s6);
+  height: 1px;
+  margin-block: var(--s1);
+  background: var(--line);
+}
+.canvas-shell .context {
+  max-width: calc(100% - 100px);
+  width: max-content;
+}
+.context:has(.color-options:not(.expanded)) .color-options {
+  margin-right: var(--s1);
+  padding-right: var(--s1);
+  border-right: 1px solid var(--line);
+}
+.context .text:is([aria-label='整理选区'], [aria-label='Organize selection']),
+.context .text:is([aria-label='整理选区'], [aria-label='Organize selection']) svg {
+  color: var(--accent);
+}
+@container (width > 740px) {
+  .canvas-shell:not(.compact) .context > .icon:last-child {
+    position: relative;
+    margin-inline-start: var(--s2);
+  }
+  .canvas-shell:not(.compact) .context > .icon:last-child::before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 20px;
+    background: var(--line);
+    left: -7px;
+  }
+}
+.context:has(.color-options.expanded) > button:not(.swatch) {
+  display: none;
+}
+.context .text {
+  color: var(--ink);
+  min-height: 36px;
+  padding-inline: var(--s2);
+}
+.context .text svg {
+  color: var(--muted-ink);
+}
+.context .image-update,
+.context .image-update svg {
+  color: var(--accent);
+}
+.context > span {
+  padding-inline: var(--s3);
+  font-size: var(--body);
+}
+@media (hover: hover) {
+  .note-link:hover {
+    background: white;
+  }
+  .context .icon:is([aria-label='删除图形'], [aria-label='Delete shape']):enabled:hover {
+    color: var(--red);
+  }
+}
+.zoom {
+  bottom: var(--s4);
+  right: var(--s4);
+  gap: 0;
+}
+.zoom button:not(.icon) {
+  font-variant-numeric: tabular-nums;
+  min-width: 56px;
+  font-size: var(--caption);
+  color: var(--ink);
+  padding-inline: var(--s1);
+}
+.extra-tools {
+  position: fixed;
+  inset: auto;
+  width: 208px;
+  margin: 0;
+  border-radius: var(--r3);
+  padding: var(--menu-inset);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-popover);
+  color: var(--ink);
+  background: var(--material);
+}
+.extra-tools button {
+  width: 100%;
+  justify-content: start;
+  min-height: var(--touch);
+  border-radius: var(--r2);
+  font-size: var(--reading);
+  gap: var(--s3);
+}
+@container (width > 740px) {
+  .canvas-shell:not(.compact) .palette > :is([data-tool='note'], [data-tool='pen']) {
+    margin-block-start: var(--s1);
+  }
+  .canvas-shell:not(.compact) .palette > :is([data-tool='note'], [data-tool='pen'])::before {
+    content: '';
+    position: absolute;
+    width: var(--s6);
+    height: 1px;
+    background: var(--line);
+    top: -6px;
+  }
+  .canvas-shell.slim .palette {
+    gap: var(--s0);
+  }
+  .canvas-shell.slim .palette > :is([data-tool='note'], [data-tool='pen']) {
+    margin-block-start: var(--s0);
+  }
+  .canvas-shell.slim .palette > :is([data-tool='note'], [data-tool='pen'])::before {
+    top: -4px;
+  }
+  .canvas-shell.slim .palette button.icon {
+    min-height: 36px;
+  }
+  .canvas-shell.short .palette {
+    flex-direction: row;
+    top: auto;
+    bottom: var(--s4);
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+  .canvas-shell.short .canvas-shortcuts {
+    display: none;
+  }
+  /* Align the picture menu to the right of the vertical tool strip. */
+  .canvas-shell:not(.compact) .palette .extra-tools {
+    translate: 54px calc(50% + 24px);
+  }
+  /* The compact menu is taller. Align its last item with Undo. */
+  .canvas-shell.compact:not(.short) .palette .extra-tools {
+    translate: 54px 84px;
+  }
+}
+@container (max-width:740px) {
+  .canvas-shell .palette {
+    flex-direction: row;
+    left: 50%;
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+  .canvas-shell .context {
+    max-width: calc(100% - 16px);
+  }
+  .canvas-shell .floating button.icon,
+  .canvas-shell .context .text {
+    min-height: var(--touch);
+  }
+  .canvas-shell .floating button.icon {
+    width: var(--touch);
+  }
+  .canvas-shell .zoom {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    right: var(--s3);
+  }
+  .canvas-shell .floating .rule {
+    width: 1px;
+    height: var(--s6);
+    margin: 0 var(--s1);
+  }
+  .canvas-shell:has(.extra-tools) .zoom,
+  .canvas-shell.typing .floating,
+  .canvas-shell.short:has(.context) .zoom {
+    display: none;
+  }
+}
+@container (width < 620px) {
+  .canvas-shell .floating {
+    gap: var(--s0);
+  }
+  .canvas-shell .context > .text > span {
+    display: none;
+  }
+  .canvas-shell .context .text {
+    width: var(--touch);
+    padding-inline: 0;
+  }
+}
+@container (width < 360px) {
+  .canvas-shell .floating {
+    gap: 0;
+  }
+  .canvas-shell .floating:not(.zoom) button.icon,
+  .canvas-shell .context .text {
+    width: calc((100cqw - 28px) / 7);
+    min-height: 42px;
+  }
+}
+@container (width >= 300px) and (width < 620px) {
+  .canvas-shell .context > .image-update.text {
+    width: auto;
+    padding-inline: var(--s2);
+  }
+  .canvas-shell .context > .image-update.text > span {
+    display: inline;
+  }
+}
+:where([data-theme='dark']) .surface {
+  background-image: radial-gradient(circle, #454852 0.75px, transparent 1px);
+}
+:where([data-theme='dark']) .note-link {
+  color: #202125;
+}

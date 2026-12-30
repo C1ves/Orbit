@@ -1,0 +1,104 @@
+# The source-development database is separate (compose.dev.yaml).
+name: orbit-stack
+services:
+  init:
+    image: ${POSTGRES_IMAGE:-postgres:18}
+    network_mode: none
+    read_only: true
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./deploy/init.sh:/init.sh:ro
+      - keys:/run/orbit
+      - data:/var/lib/postgresql:ro
+
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:18}
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: orbit
+      POSTGRES_USER: orbit
+      POSTGRES_PASSWORD_FILE: /run/orbit/keys/database
+    volumes:
+      - data:/var/lib/postgresql
+      - keys:/run/orbit:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "orbit", "-d", "orbit"]
+      interval: 5s
+      start_period: 15s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:mode=1777,size=96m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ORBIT_HOST:-127.0.0.1}:${ORBIT_PORT:-4380}:4310"
+    environment:
+      ORBIT_HOST: ${ORBIT_HOST:-127.0.0.1}
+      ORBIT_ORIGIN: ${ORBIT_ORIGIN:-}
+      ORBIT_PORT: ${ORBIT_PORT:-4380}
+      ORBIT_TRUST_PROXY: ${ORBIT_TRUST_PROXY:-}
+      ORBIT_KEYS_DIR: /run/orbit/keys
+      ORBIT_RELEASES: /opt/orbit-downloads
+      ORBIT_AUTO_MIGRATE: "1"
+      ORBIT_FILE_MB: ${ORBIT_FILE_MB:-512}
+      ORBIT_PROJECT_MB: ${ORBIT_PROJECT_MB:-5120}
+      PI_MODE: ${PI_MODE:-live}
+      PI_FORCE_OFF: ${PI_FORCE_OFF:-0}
+      PI_TRUSTED_HOSTS: ${PI_TRUSTED_HOSTS:-api.deepseek.com}
+      PI_CONTEXT_WINDOW: ${PI_CONTEXT_WINDOW:-}
+      PI_OUTPUT_TOKENS: ${PI_OUTPUT_TOKENS:-}
+    volumes:
+      - keys:/run/orbit:ro
+      - files:/var/lib/orbit/files
+      - ./.local/releases:/opt/orbit-downloads:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('undici').fetch('http://127.0.0.1:4310/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      start_period: 90s
+      timeout: 6s
+      retries: 4
+    stop_grace_period: 45s
+
+  backup:
+    profiles: [ops]
+    image: ${POSTGRES_IMAGE:-postgres:18}
+    read_only: true
+    entrypoint: ["/bin/bash", "/maintenance.sh", "backup"]
+    volumes:
+      - ./deploy/maintenance.sh:/maintenance.sh:ro
+      - ./.local/backups:/backups
+      - keys:/run/orbit:ro
+      - files:/var/lib/orbit/files:ro
+
+  restore:
+    profiles: [ops]
+    image: ${POSTGRES_IMAGE:-postgres:18}
+    network_mode: none
+    entrypoint: ["/bin/bash", "/maintenance.sh", "restore"]
+    volumes:
+      - ./deploy/maintenance.sh:/maintenance.sh:ro
+      - ./.local/backups:/backups:ro
+      - data:/var/lib/postgresql
+      - keys:/run/orbit
+      - files:/var/lib/orbit/files
+
+volumes:
+  data:
+  keys:
+  files:

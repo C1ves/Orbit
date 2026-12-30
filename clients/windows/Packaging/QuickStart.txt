@@ -1,0 +1,71 @@
+Orbit  |  Windows 快速开始  [中文]  ·  English below
+
+1. 打开桌面端
+
+请将 ZIP 完整解压到本机的新文件夹，双击 Orbit.Desktop.exe，保留同级的 web 目录。不要在压缩包里直接运行。
+Orbit 免安装，自带 .NET 和命令行工具，不会修改 PATH。请使用 Windows 10 或 11 的 x64 系统。
+图形界面需要 Microsoft Edge WebView2。若缺少，点「获取 WebView2」打开微软官网，装好 Evergreen 运行时后再点「重试」。
+微软官网 https://developer.microsoft.com/microsoft-edge/webview2/
+
+2. 选择服务
+
+核对团队给出的 HTTPS 地址，例如 https://orbit.example.org。使用本机部署时可选 http://localhost:4380。
+地址中无需附加 /api 或项目路径。确认后再登录。可点窗口右上角「… → 切换服务」或按 Ctrl + , 切换服务。
+在「显示设置 → 语言」中切换简体中文或英文。默认跟随 Windows 显示语言。CLI 使用英文。
+
+3. 准备离线工作
+
+启动后默认打开「我的项目」。点击项目卡片可继续上次的工作。点击项目左上角的 Orbit 标志回到个人空间。
+联网时在项目卡片上选择「离线使用 → 准备离线使用」。需要带走的文件原件，请在该项目的「共享文件」中保留离线副本。
+离线时可查看已缓存的项目，编辑已缓存的文档和白板。确认本机保存完成后再关机。重新联网时打开同一服务，核对待同步列表。
+退出登录会清除本机副本。仍有未同步的内容时，请先同步或导出。关闭窗口会保留登录和已落盘的修改。
+
+4. 接入本地 Agent
+
+在解压目录打开 PowerShell，运行 .\cli\orbit.exe login 并输入上面的服务地址。直接运行该文件即可，无需另下 Windows CLI。
+在同一服务的网页中输入终端显示的短码，核对账号，选择项目、权限和有效期。只确认本人发起的登录，勿转发短码。
+运行 .\cli\orbit.exe auth status 核对授权，.\cli\orbit.exe inbox 读取待办。每个项目单独登录一次，用 .\cli\orbit.exe projects 查看已授权项目，.\cli\orbit.exe use 项目ID 切换。
+CLI 需要联网。.\cli\orbit.exe logout 撤销本机当前项目的设备授权，退出桌面端不会代为撤销。共用设备请逐项注销。
+自动化脚本仍可由凭据管理器注入 ORBIT_URL 和 ORBIT_API_TOKEN。请勿将令牌写入命令、日志或聊天。详见 docs\CLI.md。
+
+5. 更新与移除
+
+先确认更改已同步，关闭旧版，将新版 ZIP 完整解压到新的文件夹，再从新目录启动。如有快捷方式或 Agent 配置，请更新程序路径。
+当前用户的登录状态和本机副本保存在程序目录之外。只删除解压目录不会清除这些数据，共用设备上请先退出登录。更多说明见 docs\WINDOWS.md。
+
+----------------------------------------------------------
+
+Orbit  |  Windows Quick Start  [English]
+
+1. Open the desktop app
+
+Extract the entire ZIP to a new local folder and double-click Orbit.Desktop.exe. Keep the web folder next to the executable. Do not run Orbit from inside the ZIP.
+Use x64 Windows 10 or 11. Orbit runs without installation, includes .NET and the CLI, and leaves PATH unchanged.
+The desktop app needs Microsoft Edge WebView2. If it is missing, choose “Get WebView2” to open Microsoft's site. Install the Evergreen Runtime, then choose “Retry” in Orbit.
+Microsoft WebView2  https://developer.microsoft.com/microsoft-edge/webview2/
+
+2. Choose a server
+
+Check the HTTPS address provided by your team, such as https://orbit.example.org. For a server on the same machine, you can use http://localhost:4380.
+Leave out /api and any project path. Confirm the address before signing in. To switch servers, press Ctrl + Comma or choose “…” → “Switch server” in the upper-right corner.
+Choose English or 简体中文 in Display settings → Language. The app follows Windows by default. The CLI uses English.
+
+3. Prepare for offline work
+
+Orbit opens “My projects” by default. Click a project card to resume your work. Click the Orbit logo in the upper-left corner of a project to return to your personal space.
+While online, choose “Offline access” → “Make available offline” on the project card. For each original file you need, choose “Keep offline” in the project's “Shared files”.
+While offline, you can view cached projects and edit cached documents and whiteboards. Confirm that your changes have been saved locally before shutting down. When back online, open the same server and review pending changes.
+Signing out clears local copies. Sync or export any pending work first. Closing the window keeps you signed in and preserves changes already saved to disk.
+
+4. Connect a local agent
+
+Open PowerShell in the extracted folder, run .\cli\orbit.exe login and enter the server address from step 2. This package already includes the Windows CLI.
+On the same server's web page, enter the code shown in your terminal. Verify the account, then choose a project, permissions, and expiration. Approve only a sign-in you started. Never share the code.
+Run .\cli\orbit.exe auth status to check your grant and .\cli\orbit.exe inbox to see tasks. Sign in once for each project. Use .\cli\orbit.exe projects to list authorized projects and .\cli\orbit.exe use PROJECT_ID to switch.
+The CLI requires a connection. Run .\cli\orbit.exe logout to revoke the active project's device grant. Signing out of the desktop app leaves CLI grants active. On a shared computer, sign out of each project separately.
+For automation, use a credential manager to supply ORBIT_URL and ORBIT_API_TOKEN. Keep tokens out of commands, logs, and chats. See docs\CLI.en.md.
+
+5. Update or remove Orbit
+
+Confirm that all changes have synced, close the old version, extract the entire new ZIP to a fresh folder, and launch Orbit there. Update shortcuts and agent configurations to use the new path.
+Sign-in state and local copies are stored outside the program folder. They remain after you delete the extracted folder. Sign out first on a shared computer. See docs\WINDOWS.en.md.

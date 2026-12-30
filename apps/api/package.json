@@ -1,0 +1,32 @@
+{
+  "name": "@orbit/api",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.11.0",
+    "@earendil-works/pi-ai": "1.11.0",
+    "@fastify/cookie": "11.1.6",
+    "@fastify/multipart": "10.1.10",
+    "@fastify/static": "11.0.0",
+    "@fastify/websocket": "11.3.8",
+    "@hocuspocus/server": "4.11.0",
+    "@napi-rs/canvas": "1.2.1",
+    "@node-rs/argon2": "2.2.2",
+    "@orbit/contracts": "*",
+    "diff": "^8.0.4",
+    "fastify": "5.12.10",
+    "file-type": "22.4.0",
+    "image-size": "2.4.0",
+    "ipaddr.js": "2.5.0",
+    "otpauth": "9.6.0",
+    "pdfjs-dist": "6.5.438",
+    "pg": "8.23.1",
+    "undici": "8.14.1",
+    "yjs": "13.6.33",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "@types/ws": "^8.18.1"
+  }
+}

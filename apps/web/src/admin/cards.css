@@ -1,0 +1,358 @@
+/* Project progress needs a stable surface. People are a directory, so spacing
+   and type do the grouping and the interactive edge appears on focus. */
+.admin .record-switch {
+  position: relative;
+  margin-left: var(--s3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.record-switch::before {
+  content: '';
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 4px);
+  position: absolute;
+  background: var(--choice);
+  border-radius: var(--r1);
+  box-shadow: var(--choice-shadow);
+  transition: translate var(--normal) var(--ease);
+}
+.record-switch[data-view='table']::before {
+  translate: calc(100% + 2px);
+}
+.admin .record-switch button {
+  position: relative;
+  padding-inline: var(--s3);
+  font-size: var(--caption);
+}
+.admin .record-switch button[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+.record-switch svg {
+  width: 16px;
+  height: 16px;
+}
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: var(--s4);
+  font-size: var(--body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.directory-projects,
+.directory-agents {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+}
+.directory-item {
+  --mark-size: 40px;
+  --project-mark-size: var(--mark-size);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5);
+  position: relative;
+  border-radius: var(--r3);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+}
+.directory-item .directory-trigger {
+  font-size: 1rem;
+  display: flex;
+  text-align: left;
+  padding: 0;
+  border: none;
+  min-height: 1.5em;
+  color: var(--ink);
+  font-weight: 600;
+  min-width: 0;
+  line-height: 1.4;
+  white-space: normal;
+  letter-spacing: -0.015em;
+}
+.directory-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r3);
+}
+.directory-item .directory-trigger:enabled:is(:hover, :active) {
+  background: transparent;
+  opacity: 1;
+}
+.directory-item:has(.directory-trigger:focus-visible) {
+  outline: 2px solid var(--focus-ink);
+  outline-offset: 2px;
+}
+.directory-item .directory-trigger:focus-visible {
+  outline: none;
+}
+.directory-item .ops-status {
+  font-size: var(--tiny);
+  flex: none;
+  margin-inline-start: auto;
+  gap: 6px;
+}
+.directory-item .ops-status::before {
+  width: 6px;
+  height: 6px;
+}
+.directory-line,
+.directory-agent,
+.directory-byline,
+.directory-work,
+.directory-materials,
+.directory-item footer,
+.directory-item .project-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  min-width: 0;
+}
+.directory-item footer,
+.directory-item .project-progress {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: var(--caption);
+  color: var(--muted-ink);
+}
+.directory-byline,
+.directory-work,
+.directory-date,
+.directory-materials,
+.directory-item footer {
+  flex-wrap: wrap;
+  font-size: var(--caption);
+  color: var(--sub);
+}
+.directory-byline {
+  font-size: var(--tiny);
+  margin-block-start: var(--s1);
+}
+.directory-admin {
+  color: var(--accent);
+}
+.record-grid .directory-item .project-line {
+  position: static;
+}
+.directory-item .project-line .name-toggle {
+  position: relative;
+  z-index: 1;
+}
+.directory-item .project-title .project-name {
+  font-weight: 590;
+}
+.directory-item .project-meta {
+  letter-spacing: normal;
+  font-size: var(--caption);
+}
+.directory-item .project-meta > span:nth-child(2)::before {
+  content: '·';
+  margin-right: var(--s2);
+}
+.directory-item .project-meta > span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.directory-project,
+.grant-snapshot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.directory-project .project-progress strong {
+  color: var(--ink);
+  font-weight: var(--strong);
+}
+.directory-project .project-track {
+  border-radius: var(--pill);
+  background: var(--choice-track);
+  margin-block-start: var(--s2);
+  height: 5px;
+}
+.directory-project .project-track i {
+  display: block;
+  border-radius: inherit;
+  background: var(--chart-0);
+  height: 100%;
+  transform-origin: left;
+  width: clamp(0%, calc(100% * var(--fraction)), 100%);
+}
+.directory-project .project-track i.complete {
+  background: var(--green);
+}
+.directory-materials {
+  margin-top: auto;
+  gap: var(--s2) var(--s4);
+  padding-block: var(--s4);
+  color: var(--muted-ink);
+}
+.directory-materials span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.directory-materials svg {
+  color: var(--sub);
+  width: 16px;
+  height: 16px;
+}
+.directory-item footer {
+  font-size: var(--tiny);
+  padding-block-start: var(--s3);
+  border-block-start: 1px solid var(--line);
+}
+.directory-users {
+  row-gap: var(--s1);
+  column-gap: var(--s3);
+  margin-inline: calc(-1 * var(--s3));
+}
+.directory-users .directory-item {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s4) var(--s3);
+  box-shadow: none;
+  border: none;
+}
+.directory-person {
+  flex: 1;
+  min-width: 0;
+}
+.directory-state {
+  flex: none;
+  font-size: var(--tiny);
+  color: var(--sub);
+}
+.directory-state.success {
+  color: var(--green);
+}
+.directory-state.ops-danger {
+  color: var(--red);
+}
+.directory-portrait {
+  display: inline-flex;
+  position: relative;
+}
+.directory-portrait.online::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  background: var(--green);
+  border-radius: 50%;
+}
+.directory-work {
+  margin-block-start: var(--s3);
+  gap: var(--s1) var(--s4);
+}
+.directory-work span {
+  color: var(--muted-ink);
+}
+.directory-work b {
+  color: var(--ink);
+  font-size: var(--body);
+  font-weight: var(--strong);
+}
+.directory-date {
+  margin-block-start: var(--s1);
+  font-size: var(--tiny);
+}
+.directory-agent {
+  gap: var(--s3);
+}
+.directory-agent > div {
+  min-width: 0;
+}
+.grant-project {
+  font-weight: var(--medium);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.grant-snapshot dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: var(--s3);
+  margin: auto 0 0;
+  padding-block: var(--s4);
+}
+.grant-snapshot dt {
+  color: var(--sub);
+  font-size: var(--tiny);
+}
+.grant-snapshot dd {
+  margin: var(--s1) 0 0;
+  font-weight: var(--strong);
+  font-size: var(--reading);
+}
+@media (hover: hover) {
+  .directory-item:hover {
+    border-color: color-mix(in srgb, var(--accent) 21%, var(--line));
+    box-shadow: var(--card-hover);
+  }
+  .directory-users .directory-item:hover,
+  .directory-users .directory-item:focus-within {
+    background: var(--canvas);
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .record-grid {
+    animation: fade var(--normal) var(--ease);
+  }
+  .directory-item {
+    transition:
+      box-shadow var(--normal) var(--ease),
+      border-color var(--fast),
+      background-color var(--fast),
+      translate var(--normal) var(--ease);
+  }
+  :root:not([data-motion='reduce']) .directory-item:has(.directory-trigger:active) {
+    translate: 0 1px;
+    transition-duration: var(--press);
+  }
+}
+@container (max-width: 680px) {
+  .admin .record-switch {
+    margin-inline-start: var(--s1);
+  }
+  .admin .record-switch span {
+    display: none;
+  }
+  .admin .record-switch button {
+    padding-inline: var(--s2);
+    min-width: 38px;
+  }
+}
+@container (max-width: 490px) {
+  .admin .record-switch {
+    margin-left: auto;
+  }
+  .admin .wrap > header:has(.record-switch) .row {
+    margin-left: 0;
+  }
+  .directory-users {
+    margin-inline: 0;
+    gap: 0;
+  }
+  .directory-users .directory-item {
+    padding-inline: 0;
+    border-radius: 0;
+  }
+  .directory-users .directory-item + .directory-item {
+    border-block-start: 1px solid var(--line);
+  }
+  .directory-item {
+    padding: var(--s4);
+  }
+  .directory-agent {
+    gap: var(--s2);
+  }
+}

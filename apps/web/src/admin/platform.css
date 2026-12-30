@@ -1,0 +1,389 @@
+.admin {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: clamp(192px, 16vw, var(--sidebar-width)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  padding: var(--s4) var(--s4) var(--s4) 0;
+  background: var(--frame);
+  font-size: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.admin aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding-inline: var(--s3);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.admin .brand {
+  min-height: var(--bar);
+  padding-inline: var(--s2);
+}
+.admin .brand small {
+  color: var(--muted-ink);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.admin nav {
+  display: grid;
+  gap: var(--s1);
+}
+.admin .admin-navigation {
+  display: none;
+}
+.admin .admin-navigation .select-value {
+  display: none;
+}
+.admin nav button,
+.admin .back,
+.admin .account-security {
+  justify-content: flex-start;
+  min-height: var(--s10);
+  border-radius: var(--r2);
+  color: var(--muted-ink);
+  gap: var(--s3);
+}
+.admin nav button:nth-child(4) {
+  margin-top: var(--s4);
+}
+.admin nav button[aria-current] {
+  position: relative;
+  background: var(--nav-current);
+  box-shadow: var(--choice-shadow);
+  color: var(--ink);
+  font-weight: var(--strong);
+}
+.admin nav button[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: 9px auto 9px 2px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: var(--pill);
+}
+.admin nav button[aria-current] svg {
+  color: var(--accent);
+}
+.admin .admin-exit {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s1);
+}
+.admin .admin-exit .account-security {
+  min-width: 0;
+  gap: var(--s2);
+  padding-inline: var(--s2);
+}
+.admin .admin-exit .back {
+  grid-column: 1/-1;
+}
+/* Clip the native scrollbar as well as the scrolling content at all four corners. */
+.admin-page {
+  overflow: clip;
+  background: var(--surface);
+  box-shadow: var(--page-shadow);
+  border-radius: var(--page-radius);
+}
+.admin main {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sub) 42%, transparent) transparent;
+  scroll-padding-block: var(--s4);
+}
+.admin .wrap {
+  margin: auto;
+  max-width: 1440px;
+  padding: var(--s8) clamp(var(--s6), 3vw, var(--s12)) var(--s12);
+  container-type: inline-size;
+}
+.admin .wrap > header {
+  margin-bottom: var(--s6);
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.admin .wrap > header .row {
+  gap: var(--s1);
+}
+.admin h1 {
+  font-size: 1.4375rem;
+  line-height: 1.35;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  flex: none;
+}
+.admin h2 {
+  font-size: 1rem;
+  font-weight: var(--strong);
+  line-height: 1.5;
+}
+.admin .modal footer {
+  flex-wrap: wrap;
+}
+.admin .modal p {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.admin .modal p + p {
+  margin-top: var(--s2);
+}
+.admin-placeholder {
+  padding: var(--s10) var(--s3);
+  text-align: center;
+  color: var(--sub);
+}
+.admin-alert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r2);
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 6%, transparent);
+  margin-bottom: var(--s4);
+  overflow-wrap: anywhere;
+}
+.admin-alert button {
+  margin-inline-start: auto;
+}
+.admin .ops-pagination {
+  padding-block: var(--s4);
+  color: var(--sub);
+  gap: var(--s2);
+}
+.ops-card {
+  min-width: 0;
+  border-radius: var(--r3);
+  border: 1px solid var(--line);
+  background: var(--surface-cap);
+  box-shadow: var(--card-shadow);
+  padding: var(--s6);
+}
+.ops-card .panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s4);
+}
+.ops-card .panel-title > button {
+  margin-inline-end: -8px;
+  color: var(--muted-ink);
+  padding-inline: 8px;
+}
+.ops-card .panel-title > button svg {
+  width: 16px;
+}
+.ops-card .panel-title h2 {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+}
+.ops-card .panel-title h2 svg {
+  color: var(--sub);
+}
+.admin .muted {
+  color: var(--sub);
+}
+@media (min-width: 901px) {
+  .admin .admin-exit .back {
+    padding-inline: var(--s2);
+  }
+  :root:not(.desktop-window) .admin .admin-exit .account-security {
+    font-size: var(--caption);
+  }
+  :root[data-font='larger']:not(.desktop-window) .admin .admin-exit .account-security span {
+    display: none;
+  }
+}
+.admin .ops-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: var(--medium);
+}
+.admin .ops-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.admin .ops-status.error {
+  margin: 0;
+}
+.admin .ops-status .muted {
+  font-weight: var(--regular);
+}
+@media (max-width: 900px) {
+  .admin .brand small {
+    display: none;
+  }
+  .admin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 0;
+  }
+  .admin aside {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--s2) var(--s4);
+    gap: var(--s3);
+    overflow: visible;
+  }
+  .admin nav {
+    display: none;
+  }
+  .admin .admin-navigation {
+    display: flex;
+    min-height: var(--touch);
+  }
+  .admin .brand {
+    min-height: var(--touch);
+    font-size: var(--reading);
+    padding: 0;
+    gap: var(--s2);
+  }
+  .admin .admin-exit {
+    display: flex;
+    gap: var(--s1);
+    margin-top: 0;
+    margin-left: auto;
+  }
+  .admin-page {
+    border-radius: var(--r3) var(--r3) 0 0;
+  }
+  .admin .wrap {
+    padding: var(--s5) var(--s4) var(--s12);
+  }
+  .admin .wrap > header {
+    margin-bottom: var(--s4);
+    gap: var(--s1);
+  }
+  .admin h1 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Leave the space between the brand and actions on .admin for native window dragging. */
+.desktop-window .admin {
+  grid-template-rows: 64px minmax(0, 1fr);
+  padding: 0 var(--s4) var(--s4) 0;
+}
+.desktop-window .admin aside {
+  display: contents;
+}
+.desktop-window .admin .brand {
+  grid-area: 1 / 1;
+  padding-left: var(--s5);
+  width: max-content;
+}
+.desktop-window .admin .brand small {
+  font-size: var(--body);
+  font-weight: var(--medium);
+}
+.desktop-window .admin .admin-exit {
+  grid-area: 1 / 2;
+  display: flex;
+  place-self: center end;
+  margin: 0 calc(var(--window-tools) - var(--s4)) 0 0;
+}
+.desktop-window .admin nav {
+  grid-area: 2 / 1;
+  align-content: start;
+  padding: var(--s2) var(--s3);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.desktop-window .admin-page {
+  grid-area: 2 / 2;
+  padding-block: var(--s2);
+  border-radius: var(--page-radius);
+}
+.desktop-window .admin .wrap {
+  padding-block: var(--s3) var(--s5);
+}
+.desktop-window .admin .wrap > header {
+  margin-bottom: var(--s4);
+}
+@media (max-width: 900px) {
+  .desktop-window .admin {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    padding-left: var(--s4);
+  }
+  .desktop-window .admin .brand {
+    padding: 0;
+    margin-right: var(--s2);
+  }
+  .desktop-window .admin .admin-navigation {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .desktop-window .admin .admin-exit {
+    grid-column: 3;
+  }
+  .desktop-window .admin .admin-exit :is(.back, .account-security) {
+    padding-inline: 0;
+    width: var(--s10);
+    justify-content: center;
+  }
+  .desktop-window .admin .admin-exit :is(.back, .account-security) > span {
+    display: none;
+  }
+  .desktop-window .admin-page {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .admin .admin-exit :is(.back, .account-security) {
+    min-width: var(--touch);
+    min-height: var(--touch);
+    padding: 0;
+    justify-content: center;
+  }
+  .admin .admin-exit :is(.back, .account-security) > span,
+  .admin .brand small {
+    display: none;
+  }
+  .admin .admin-navigation {
+    gap: var(--s2);
+    padding-inline: var(--s2);
+  }
+  .admin .wrap > header .single-select {
+    padding-inline: var(--s2);
+  }
+  .ops-card {
+    padding: var(--s4);
+  }
+}
+@media (max-width: 448px) {
+  .admin .brand {
+    display: none;
+  }
+  .admin aside {
+    padding-inline: var(--s2);
+    gap: var(--s1);
+  }
+}
+@media (max-width: 360px) {
+  .admin .admin-exit {
+    gap: 0;
+  }
+  .admin .admin-navigation {
+    gap: var(--s1);
+    padding-inline: var(--s1);
+  }
+  .admin .wrap {
+    padding: var(--s4) var(--s3) var(--s10);
+  }
+  .ops-card {
+    padding: var(--s3);
+  }
+}

@@ -1,0 +1,287 @@
+.device-page {
+  --device-pad: clamp(var(--s5), 4vw, var(--s8));
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  padding: var(--s5) clamp(var(--s3), 3vw, var(--s12)) var(--s12);
+  background: var(--frame);
+  overflow-wrap: anywhere;
+}
+.device-page a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.device-page a:not(.brand):hover {
+  text-decoration: underline;
+}
+.device-page .brand {
+  color: var(--ink);
+}
+.device-surface {
+  width: min(100%, 29rem);
+  margin: auto;
+  background: var(--surface);
+  box-shadow: var(--page-shadow);
+  border-radius: var(--page-radius);
+  font-size: var(--body);
+  animation: appear var(--settle) var(--ease);
+}
+.device-surface.is-review {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  width: min(100%, 54rem);
+  /* Keep the selector anchored while scopes expand under it. */
+  margin-top: clamp(0px, (100svh - 44rem) / 2, 9svh);
+}
+.device-surface h1 {
+  font-size: var(--page-title);
+  margin-block: var(--s4) var(--s2);
+  outline: none;
+}
+.device-surface .muted,
+.device-surface .grant-note {
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.device-surface .device-icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+  stroke-width: 1.6;
+  color: var(--accent);
+}
+.device-identity,
+.device-result,
+.device-grant {
+  padding: var(--device-pad);
+}
+.device-identity {
+  container: device-identity / inline-size;
+}
+.device-identity dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s3) var(--s5);
+  align-items: baseline;
+  margin: var(--s5) 0 0;
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.device-identity dt,
+.device-challenge .row,
+.device-grant .grant-note {
+  color: var(--sub);
+  font-size: var(--caption);
+}
+.device-identity dd {
+  margin: 0;
+  font-weight: var(--medium);
+}
+.is-review .device-identity {
+  border-radius: var(--page-radius) 0 0 var(--page-radius);
+  background-color: var(--sidebar);
+  border-right: 1px solid var(--line);
+}
+/* A short side column and a zoomed-in window need the same room for identity details. */
+@container device-identity (max-width: 18.5rem) {
+  .device-identity dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+  .device-identity dt:not(:first-child) {
+    margin-top: var(--s3);
+  }
+}
+.device-identity .text {
+  margin: var(--s4) 0 0 -5px;
+}
+.device-entry {
+  padding: 0 var(--device-pad) var(--device-pad);
+}
+.device-entry label,
+.device-grant label {
+  margin: 0;
+  min-width: 0;
+}
+.device-entry input,
+.device-challenge code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-weight: var(--strong);
+  font-size: clamp(1.125rem, 6vw, 1.625rem);
+  letter-spacing: 0.1em;
+}
+.device-entry input {
+  text-align: center;
+  transition:
+    border-color var(--fast),
+    box-shadow var(--normal) var(--ease);
+}
+.device-entry input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--soft);
+}
+.device-entry input::placeholder {
+  font-weight: var(--regular);
+  letter-spacing: 0.08em;
+}
+.device-surface input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.device-entry .primary,
+.device-grant footer button,
+.device-result .outline {
+  min-height: var(--touch);
+}
+.device-entry .primary {
+  width: 100%;
+  margin-top: var(--s4);
+}
+.device-entry .primary svg {
+  transition: translate var(--normal) var(--spring);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .device-entry .primary:enabled:hover svg {
+    translate: 3px 0;
+  }
+}
+.device-challenge {
+  margin-top: var(--s6);
+}
+.device-challenge .row {
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.device-challenge code {
+  display: block;
+  margin-top: var(--s1);
+}
+.device-grant,
+.device-grant .grant-field,
+.device-grant .grant-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s2);
+}
+.device-grant {
+  gap: var(--s4);
+}
+.device-surface.is-empty .device-grant {
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.device-surface.is-empty .device-identity {
+  padding-bottom: var(--s3);
+}
+.device-grant .grant-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  gap: var(--s3);
+}
+.device-grant .grant-field > span,
+.device-grant legend {
+  font-weight: var(--medium);
+}
+.device-grant .grant-field input:not(:focus) {
+  text-overflow: ellipsis;
+}
+.device-grant .grant-project {
+  --project-mark-size: 24px;
+}
+.device-grant .grant-project .select-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.device-grant .grant-scopes {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  padding: 0;
+  font-weight: var(--regular);
+  font-size: var(--body);
+  background: none;
+  line-height: 1.65;
+  animation: appear var(--normal) var(--ease);
+}
+.device-grant .grant-scopes dt {
+  color: var(--sub);
+}
+.device-grant .grant-scopes dd {
+  margin: 0;
+}
+.device-grant fieldset,
+.device-grant legend {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.device-grant .check {
+  min-height: 36px;
+  padding-block: var(--s1);
+  line-height: 1.5;
+}
+.device-grant fieldset:disabled .check {
+  cursor: default;
+  color: var(--sub);
+}
+.device-grant .error {
+  margin: 0;
+}
+.device-grant footer,
+.device-result .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.device-grant footer {
+  align-items: center;
+  justify-content: flex-end;
+}
+.device-grant footer a {
+  margin-right: auto;
+}
+.device-grant footer button {
+  min-width: 7rem;
+}
+.device-result.approved .device-icon {
+  color: var(--green);
+}
+.device-result .row {
+  margin-top: var(--s6);
+  gap: var(--s5);
+}
+@media (max-width: 759px), (pointer: coarse) {
+  .device-grant .check {
+    min-height: var(--touch);
+  }
+}
+@media (max-width: 799px) {
+  .device-surface.is-review {
+    width: min(100%, 32rem);
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+  .is-review .device-identity {
+    border-radius: var(--page-radius) var(--page-radius) 0 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 440px) {
+  .device-page {
+    padding-block: var(--s3) var(--s6);
+    gap: var(--s3);
+  }
+  .device-grant .grant-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .device-grant footer button {
+    min-width: 0;
+    flex: 1;
+    white-space: normal;
+    padding-inline: var(--s1);
+  }
+}

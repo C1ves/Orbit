@@ -1,0 +1,336 @@
+.friends-page {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  container: friends / inline-size;
+}
+.friend-title,
+.contacts-head,
+.contact-row,
+.contact-controls,
+.contact-status,
+.contact-filter,
+.friend-tabs,
+.contacts-empty {
+  display: flex;
+  align-items: center;
+}
+.friend-title,
+.contacts-head {
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.contacts-head {
+  justify-content: space-between;
+}
+.friend-title .add-form {
+  width: min(100%, 24rem);
+  margin-inline-start: auto;
+}
+.friend-title .my-handle {
+  max-width: min(19rem, 100%);
+}
+.welcome .friend-title {
+  width: min(100%, 25rem);
+  margin-inline: auto;
+  min-height: min(70dvh, 44rem);
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.invitation > svg {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  margin-bottom: var(--s3);
+}
+.welcome .friend-title .add-form {
+  width: 100%;
+  margin-block-start: var(--s3);
+}
+.contact-controls svg,
+.contact-filter svg {
+  width: 16px;
+  height: 16px;
+}
+h2 {
+  font-size: var(--reading);
+  font-weight: var(--strong);
+  letter-spacing: -0.01em;
+}
+.invitation p,
+.contacts-empty span {
+  font-size: var(--caption);
+  color: var(--sub);
+  margin-top: var(--s1);
+  line-height: 1.7;
+}
+.contact-filter {
+  gap: 6px;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  padding: 0 var(--s3);
+  color: var(--sub);
+  font-size: var(--body);
+  box-shadow: var(--field-inset);
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+.contact-filter:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.contact-filter input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  font-size: var(--body);
+  background: transparent;
+  color: var(--ink);
+  min-height: 32px;
+  outline: none;
+}
+.requests {
+  margin-top: var(--s6);
+}
+.requests h2 {
+  margin-bottom: var(--s2);
+}
+.requests h2 span,
+.friend-tabs span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--tiny);
+}
+.contacts-head {
+  margin: var(--s6) 0 var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+.friend-tabs {
+  gap: var(--s5);
+  max-width: 100%;
+}
+.friend-tabs button {
+  position: relative;
+  gap: var(--s1);
+  color: var(--sub);
+  padding: var(--s3) 0;
+  border: 0;
+  border-radius: 0;
+}
+.friend-tabs button:hover,
+.friend-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  background: transparent;
+}
+.friend-tabs button[aria-pressed='true'] {
+  font-weight: var(--strong);
+}
+.friend-tabs button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--pill);
+  transform: scaleX(0);
+  transition: transform var(--settle) var(--ease);
+}
+.friend-tabs button[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+.contact-filter {
+  width: 14rem;
+  max-width: 100%;
+  padding-right: var(--s1);
+  margin-bottom: var(--s2);
+}
+.contact-filter input {
+  font-size: var(--caption);
+}
+.contact-filter input::-webkit-search-cancel-button {
+  display: none;
+}
+.contact-filter .icon {
+  min-height: 28px;
+  width: 28px;
+}
+.contacts {
+  animation: fade var(--normal) var(--ease);
+}
+.contact-row {
+  --portrait-size: 2.5rem;
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  min-width: 0;
+}
+.contact-row + .contact-row {
+  border-top: 1px solid var(--line);
+}
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--s3);
+  padding-top: var(--s2);
+}
+.people .contact-row {
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  gap: var(--s1);
+  padding: var(--s2);
+  box-shadow: var(--card-shadow);
+  transition:
+    box-shadow var(--normal),
+    border-color var(--normal);
+}
+.people .contact-row:hover,
+.people .contact-row:focus-within {
+  border-color: var(--control);
+  box-shadow: var(--card-hover);
+}
+.contact-profile {
+  flex: 1;
+  min-width: 0;
+  padding: var(--s2);
+  gap: var(--s3);
+  text-align: left;
+  transition: color var(--fast);
+}
+.contact-profile:enabled:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.contact-profile .person-mark {
+  transition: scale var(--settle) var(--spring);
+}
+.contact-profile:enabled:hover .person-mark {
+  scale: 1.06;
+}
+.contact-name {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  font-size: var(--reading);
+  font-weight: var(--strong);
+}
+.contact-name span,
+.contact-row time {
+  font-size: var(--caption);
+  color: var(--sub);
+  font-weight: var(--regular);
+}
+.contact-controls {
+  gap: var(--s1);
+}
+.contact-controls button,
+.contact-row > button.outline {
+  font-size: var(--caption);
+  min-height: 34px;
+  padding-inline: 10px;
+}
+.contact-controls .chat {
+  color: var(--accent);
+  border-radius: var(--r2);
+  gap: 6px;
+  background: var(--soft);
+}
+.contact-controls .chat:hover {
+  background: var(--selected);
+}
+.contacts-empty,
+.contact-status {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--sub);
+  padding: clamp(32px, 9vh, 80px) var(--s3);
+  font-size: var(--body);
+}
+.contact-status {
+  gap: var(--s3);
+}
+.contacts-empty > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  margin-bottom: var(--s3);
+}
+.contacts-empty p {
+  color: var(--ink);
+  font-weight: var(--medium);
+}
+@container friends (max-width: 49rem) {
+  .friend-title .add-form {
+    width: 100%;
+    margin-block-start: var(--s1);
+  }
+  .friend-title .my-handle {
+    margin-inline-start: auto;
+    max-width: calc(100% - 4rem);
+  }
+  .welcome .friend-title .my-handle {
+    margin-inline-start: 0;
+    max-width: 100%;
+  }
+}
+@container friends (max-width: 36rem) {
+  .contacts-head {
+    gap: 0;
+  }
+  .contact-filter {
+    order: -1;
+    width: 100%;
+  }
+  .contact-row time {
+    display: none;
+  }
+  .incoming {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s2);
+  }
+  .incoming .contact-controls {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
+@container friends (max-width: 23rem) {
+  .friend-tabs {
+    gap: var(--s3);
+  }
+  .friend-tabs button {
+    font-size: var(--caption);
+  }
+  .contact-controls .chat span {
+    display: none;
+  }
+  .incoming .contact-controls {
+    grid-column: 1/-1;
+    justify-content: flex-end;
+  }
+}
+@container friends (max-width: 18rem) {
+  .friend-tabs {
+    gap: var(--s2);
+    flex-wrap: wrap;
+  }
+  .friend-tabs button {
+    font-size: var(--tiny);
+  }
+  .friend-tabs span {
+    display: none;
+  }
+  .contact-row {
+    --portrait-size: 2rem;
+    gap: 6px;
+  }
+  .contact-profile {
+    gap: 6px;
+    padding: 4px;
+  }
+}

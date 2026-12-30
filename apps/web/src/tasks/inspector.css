@@ -1,0 +1,386 @@
+.inspector .ask-current {
+  color: var(--accent);
+  gap: var(--s1);
+  padding-inline: var(--s2);
+  font-weight: var(--medium);
+}
+.detail {
+  padding: var(--s6) var(--s6) var(--s12);
+  overflow-wrap: anywhere;
+  font-size: var(--reading);
+}
+.task-title {
+  display: flow-root;
+  margin-bottom: var(--s4);
+}
+.task-title .title-actions {
+  float: right;
+  display: flex;
+  margin-left: var(--s2);
+}
+.task-title h2 {
+  font-weight: 645;
+  text-wrap: pretty;
+  margin: 0;
+  line-height: 1.42;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+  min-width: 0;
+}
+.task-title .icon {
+  flex: none;
+}
+.task-title h2.lengthy {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  font-weight: var(--strong);
+  letter-spacing: normal;
+}
+.detail p {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  margin: 0;
+}
+.detail .task-intro {
+  margin-bottom: var(--s5);
+  color: var(--muted-ink);
+}
+.facts {
+  min-height: 40px;
+  font-size: var(--body);
+}
+.facts > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  width: max(88px, 4em + 24px);
+  white-space: nowrap;
+  color: var(--sub);
+}
+.facts svg.lucide {
+  width: 16px;
+}
+.detail .facts :is(input, [role='combobox']) {
+  padding: 6px;
+  min-width: 0;
+  flex: 1;
+  font-size: inherit;
+  border-color: transparent;
+  background-color: transparent;
+  min-height: 36px;
+}
+.detail .facts [role='combobox'] {
+  padding-inline-start: 8px;
+  font-weight: 450;
+  justify-content: space-between;
+}
+@media (hover: hover) {
+  .detail .facts :is(input, [role='combobox']):hover {
+    background-color: var(--hover);
+  }
+}
+.detail .facts :is(input, [role='combobox']):focus {
+  box-shadow: none;
+  border-color: var(--focus-ink);
+}
+
+.detail .acceptance {
+  margin: var(--s5) 0 var(--s2);
+  padding-block: var(--s1);
+}
+.acceptance h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--s1);
+  font-size: var(--body);
+}
+.detail textarea,
+.detail .actions {
+  margin-top: 16px;
+}
+.detail .actions button {
+  flex: 1;
+}
+.detail .rejection {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+  border-radius: var(--r1);
+  padding: 12px;
+  margin-top: 16px;
+}
+.detail .discussion {
+  margin: var(--s8) 0 var(--s2);
+  font-size: 1rem;
+}
+.detail .discussion-reference:disabled {
+  opacity: 1;
+  color: var(--sub);
+}
+.detail h3,
+.comment b {
+  font-weight: 600;
+}
+.detail h3 .muted {
+  font-size: var(--body);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.comment {
+  padding-block: 4px;
+}
+.comment .row {
+  gap: var(--s2);
+  font-size: var(--body);
+  flex-wrap: wrap;
+}
+.comment b {
+  max-width: 12em;
+  overflow-wrap: anywhere;
+}
+.comment .icon {
+  width: 32px;
+}
+.comment .icon + .icon {
+  margin-left: -8px;
+}
+.comment .icon svg {
+  width: 16px;
+}
+
+.comment p {
+  margin: var(--s1) 0;
+}
+.comment small,
+.event small {
+  font-size: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+.send {
+  position: relative;
+}
+.send textarea {
+  border-radius: var(--r3);
+  box-shadow: var(--card-shadow);
+  display: block;
+  line-height: 24px;
+  padding: 15px 56px 15px 15px;
+  resize: none;
+  field-sizing: content;
+  max-height: 28dvh;
+  min-height: 56px;
+  font-size: var(--reading);
+  margin-top: var(--s3);
+}
+.send textarea:focus {
+  border-color: var(--focus-ink);
+  box-shadow: var(--card-shadow);
+}
+.send button.icon {
+  background: transparent;
+  border-radius: 10px;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 36px;
+  min-height: 36px;
+  color: var(--muted-ink);
+}
+.send button.icon:enabled {
+  color: var(--on-action);
+  background: var(--action);
+}
+.history {
+  margin-top: var(--s5);
+  color: var(--sub);
+  font-size: var(--body);
+}
+.history summary {
+  cursor: pointer;
+  min-height: 40px;
+  line-height: 40px;
+}
+.event {
+  margin: 12px 0;
+  color: var(--ink);
+}
+.event small {
+  margin-right: 8px;
+}
+.event p {
+  margin-top: 4px;
+}
+@media (max-width: 759px) {
+  .task-title h2 {
+    padding-top: 4px;
+  }
+  .detail {
+    padding: 16px 16px 40px;
+  }
+  .detail .facts :is(input, [role='combobox']) {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .detail .comment .icon {
+    width: 40px;
+  }
+  .detail .actions button {
+    min-height: 44px;
+  }
+  .send textarea {
+    font-size: 1rem;
+  }
+  .send button.icon {
+    width: var(--touch);
+    min-height: var(--touch);
+    right: 6px;
+    bottom: 6px;
+  }
+  .detail .task-title .icon {
+    width: 40px;
+  }
+}
+
+dialog:has(.task-form) {
+  width: min(528px, 100vw - 24px);
+}
+.task-form .discussion-source,
+.task-form .discussion-materials summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  color: var(--sub);
+  font-size: var(--caption);
+}
+.task-form .discussion-source > span:first-child,
+.task-form .discussion-materials summary span {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  font-weight: var(--medium);
+  color: var(--muted-ink);
+}
+.task-form .discussion-source time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: var(--tiny);
+}
+.task-form .source-change {
+  margin-top: var(--s2);
+  font-size: var(--caption);
+}
+.task-form .discussion-materials {
+  margin-top: var(--s4);
+  color: var(--muted-ink);
+}
+.task-form .discussion-materials summary {
+  cursor: pointer;
+  flex-wrap: wrap;
+  min-height: 36px;
+  font-size: var(--body);
+  border-radius: var(--r1);
+}
+.task-form .discussion-materials summary::-webkit-details-marker {
+  display: none;
+}
+.task-form .discussion-materials summary small {
+  font-size: var(--tiny);
+}
+.task-form .discussion-materials[open] summary svg {
+  rotate: 90deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .task-form .discussion-materials summary svg {
+    transition: rotate var(--normal) var(--ease);
+  }
+}
+.task-form .discussion-materials > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  padding-top: var(--s1);
+}
+.task-form :is(.task-name, .task-writing, .task-owner) {
+  display: grid;
+  min-width: 0;
+  font-size: var(--body);
+  font-weight: var(--medium);
+  color: var(--muted-ink);
+  margin-top: var(--s4);
+  gap: var(--s2);
+}
+.task-form textarea {
+  background: var(--sidebar);
+  border-color: transparent;
+  color: var(--ink);
+  border-radius: var(--r2);
+  padding: 9px var(--s3);
+  resize: none;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+  max-height: max(88px, 24dvh);
+}
+.task-form .task-writing textarea {
+  min-height: 88px;
+}
+.task-form .task-name textarea {
+  font-size: 1rem;
+  font-weight: var(--medium);
+  min-height: 44px;
+}
+.task-form textarea:focus,
+.task-fields .date-control input:focus {
+  border-color: color-mix(in srgb, var(--focus-ink) 55%, transparent);
+}
+.task-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+.task-fields :is([role='combobox'], input) {
+  background: var(--sidebar);
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ink);
+  border-color: transparent;
+  border-radius: var(--r2);
+}
+.task-fields .due-picker {
+  background: var(--sidebar);
+  border-radius: var(--r2);
+}
+.task-fields .date-control input[type='date'] {
+  padding-inline: 10px 4px;
+  font: inherit;
+}
+.task-form footer {
+  position: sticky;
+  bottom: 0;
+  padding-block: 8px;
+  margin-bottom: -8px;
+  margin-top: 16px;
+  background: var(--material);
+}
+.task-form footer button {
+  min-height: 40px;
+  padding-inline: var(--s4);
+}
+@media (max-width: 440px) {
+  .task-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .task-fields .task-owner {
+    align-items: center;
+    grid-template-columns: 64px minmax(0, 1fr);
+    margin-top: var(--s3);
+  }
+}
+@media (max-width: 759px), (pointer: coarse) {
+  .task-form footer button {
+    min-height: var(--touch);
+  }
+}
